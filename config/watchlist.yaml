@@ -1,0 +1,22 @@
+# 自选池 v0。只放代码与公开锚规则；成本/仓位等私人字段留空，本地私填勿提交。
+symbols:
+  - symbol: SOXX
+    market: US
+    note: 核心仓逆势 DCA
+    cost: null
+  - symbol: TSM
+    market: US
+    note: 360 以上才考虑卖，跌向 280 抄底（公开规则）
+    cost: null
+  - symbol: ANT
+    market: US
+    note: 市值 20x ARR 内合理，只在重大利空急跌买
+    cost: null
+  - symbol: SPCX
+    market: US
+    note: 不用 ARR 倍数，等 144-147 支撑区
+    cost: null
+  - symbol: "000831"
+    market: CN
+    note: 中国稀土，55 元提醒线
+    cost: null

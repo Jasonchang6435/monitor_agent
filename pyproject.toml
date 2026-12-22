@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monitor-agent"
+version = "0.1.0"
+description = "Personal low-frequency quant monitoring agent"
+requires-python = ">=3.11"
+dependencies = ["duckdb", "pandas", "pyyaml"]
+
+[project.optional-dependencies]
+backtest = ["bt", "vectorbt"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
