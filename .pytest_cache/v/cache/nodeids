@@ -1,0 +1,21 @@
+[
+  "tests/test_decision.py::test_above_trigger_and_missing_price_skipped",
+  "tests/test_decision.py::test_below_trigger_fires",
+  "tests/test_decision.py::test_deeper_tier_still_fires",
+  "tests/test_decision.py::test_no_trigger_inside_range",
+  "tests/test_decision.py::test_same_tier_same_day_not_repeated",
+  "tests/test_store.py::test_acceptance_query",
+  "tests/test_store.py::test_empty_store_query",
+  "tests/test_store.py::test_idempotent_upsert",
+  "tests/test_store.py::test_market_local_date_kept_as_given",
+  "tests/test_store.py::test_revision_audit",
+  "tests/test_store.py::test_unchanged_rerun_writes_no_revision",
+  "tests/test_strength.py::test_empty_rejected",
+  "tests/test_strength.py::test_rank_by_excess_return",
+  "tests/test_strength.py::test_ties_share_rank",
+  "tests/test_zones.py::test_boundary_inclusive_fair",
+  "tests/test_zones.py::test_classify_three_zones",
+  "tests/test_zones.py::test_distance_to_anchor_pct",
+  "tests/test_zones.py::test_invalid_anchor_rejected",
+  "tests/test_zones.py::test_zone_change_only_on_transition"
+]

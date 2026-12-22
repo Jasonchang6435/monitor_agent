@@ -26,3 +26,10 @@ MVP2，1–2 天。第一个上线给 Jason 用的功能：现有决策线收敛
 - 同档重复报警刷屏会让 Jason 开始忽略邮件，去重冷却从第一天就要有
 - 邮件是唯一通道（Telegram Bot 未验证、无 chat_id、腾讯云连通性未核实），不要假设双通道冗余
 - 决策线触发只报警不自动交易；失效位语义（判断作废）不能丢，只报价格会误导硬扛
+
+## Code map
+
+- `src/monitor_agent/state/decision.py`
+- `src/monitor_agent/alerts/（空包，通道未建）`
+- `tests/test_decision.py`
+- 状态：触发判定纯函数已实现

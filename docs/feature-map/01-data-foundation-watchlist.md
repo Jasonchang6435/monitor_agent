@@ -29,3 +29,12 @@ MVP0，2–4 天。所有功能的地基：口径一致、可复现的日线库 
 - Tiingo 免费层存储条款未核实，落库前须亲自读现行条款；Tiingo 港股覆盖未核实
 - 不同源复权基准有微差，混源会让回测与报警对不上；阶段 0 数据对拍最容易超时，预留缓冲
 - 数据过期时状态层不基于过期数据报警（策略为按报告精神推断，待确证）
+
+## Code map
+
+- `src/monitor_agent/data/store.py`
+- `src/monitor_agent/types.py`
+- `config/watchlist.yaml`
+- `tests/test_store.py`
+- `scripts/demo_stage0.py`
+- 状态：已实现骨架，数据源 adapter 未建

@@ -10,7 +10,7 @@
 
 | 功能 | 文件 | 所属层 | 阶段 | 状态 | 验证方式（一句话） |
 |---|---|---|---|---|---|
-| 数据地基与自选池 | [01-data-foundation-watchlist.md](01-data-foundation-watchlist.md) | 数据层 | MVP0 | 未建 | 一条 DuckDB 查询答出标的日线/复权口径/数据截至日 |
+| 数据地基与自选池 | [01-data-foundation-watchlist.md](01-data-foundation-watchlist.md) | 数据层 | MVP0 | 骨架已实现 | 一条 DuckDB 查询答出标的日线/复权口径/数据截至日 |
 | DCA 回测 | [02-dca-backtest.md](02-dca-backtest.md) | 回测层 | MVP1 | 未建 | bt 回测报告回答三验收问题（分档差/现金拖累/参数稳健） |
 | 参数扫描 | [03-parameter-scan.md](03-parameter-scan.md) | 回测层 | MVP1 | 未建 | vectorbt 敏感性网格图，参数 ±一档结论不变 |
 | 估值锚三区状态 | [04-valuation-anchor-zones.md](04-valuation-anchor-zones.md) | 状态/agent 层 | MVP3 | 未建 | 每日「离锚距离」清单与人工抽查一致 |
@@ -20,6 +20,24 @@
 | 叙事监控汇总 | [08-narrative-monitoring.md](08-narrative-monitoring.md) | 状态/agent 层 | MVP3 | 未建 | 周汇总样本：叙事标注与量价状态合并呈现 |
 | 确认/否决回写 | [09-confirm-reject-feedback.md](09-confirm-reject-feedback.md) | 状态/agent 层 | MVP2-4 | 未建 | 否决理由落 SQLite 并能在影子运行复盘中查到 |
 | 健康检查防静默失效 | [10-health-check.md](10-health-check.md) | 调度报警层 | MVP0 | 未建 | 人为停一个任务，健康检查邮件在当日内到达 |
+
+
+## 文件夹 ↔ 功能对应表（2026-12-22 更新）
+
+| 功能 | src 模块 | config | tests | scripts | 状态 |
+|---|---|---|---|---|---|
+| 01 数据地基与自选池 | `src/monitor_agent/data/store.py`、`types.py` | `config/watchlist.yaml` | `tests/test_store.py` | `scripts/demo_stage0.py` | 已实现骨架（存储/幂等/审计；数据源 adapter 未建） |
+| 02 DCA 回测 | `src/monitor_agent/backtest/`（空包） | — | — | — | 未建 |
+| 03 参数扫描 | `src/monitor_agent/backtest/`（空包） | — | — | — | 未建 |
+| 04 估值锚三区状态 | `src/monitor_agent/state/zones.py` | `config/watchlist.yaml`（锚规则备注） | `tests/test_zones.py` | — | 纯函数已实现（未接数据源/调度） |
+| 05 决策线报警 | `src/monitor_agent/state/decision.py`；`alerts/` 空包 | — | `tests/test_decision.py` | — | 触发判定纯函数已实现（报警通道未建） |
+| 06 板块强弱横截面 | `src/monitor_agent/state/strength.py` | — | `tests/test_strength.py` | — | 排名纯函数已实现（板块数据/调度未建） |
+| 07 日内波动与止盈止损 | — | — | — | — | 未建 |
+| 08 叙事监控汇总 | — | — | — | — | 未建 |
+| 09 确认/否决回写 | — | — | — | — | 未建 |
+| 10 健康检查 | — | — | — | — | 未建 |
+
+目录总览：`src/monitor_agent/{data,backtest,state,alerts}` 四层包 + `types.py` 共享类型；`config/` 配置；`tests/` pytest；`scripts/` 演示/运维脚本；`docs/` architecture、interrogate、feature-map。
 
 ## 依赖关系
 

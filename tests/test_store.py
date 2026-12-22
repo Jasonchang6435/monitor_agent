@@ -34,3 +34,26 @@ def test_acceptance_query():
     assert s["latest"] == date(2026, 12, 19)
     assert abs(s["adj_close"] - 102 * 0.99) < 1e-9
     assert store.latest_date("000831") == date(2026, 12, 22)
+
+
+def test_empty_store_query():
+    store = BarStore()
+    s = store.summary("SOXX")
+    assert s["rows"] == 0 and s["latest"] is None and s["adj_close"] is None
+    assert store.latest_date("SOXX") is None
+    assert store.bars("SOXX") == []
+
+
+def test_market_local_date_kept_as_given():
+    # 美股 12-22 收盘 = CST 12-23 凌晨，trade_date 必须是市场本地日期，不做时区平移
+    store = BarStore()
+    store.upsert_bars([Bar("TSM", date(2026, 12, 22), 340, 345, 338, 341.76, 1e7, 1.0, "synthetic")])
+    assert store.latest_date("TSM") == date(2026, 12, 22)
+    assert store.bars("TSM")[0].trade_date == date(2026, 12, 22)
+
+
+def test_unchanged_rerun_writes_no_revision():
+    store = BarStore()
+    store.upsert_bars(SAMPLE)
+    store.upsert_bars(SAMPLE)
+    assert store.con.execute("SELECT count(*) FROM bar_revisions").fetchone()[0] == 0

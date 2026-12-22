@@ -25,3 +25,9 @@ MVP3 建监控组、MVP5 挂 Qlib 打分。需求驱动：Jason 提主题，agen
 - 幸存者偏差：成分股用当前名单回看历史强弱会虚高，历史排名结论打折
 - 板块分类口径（申万/自建）混用会让排名跳变，监控组建组时固定口径
 - 排名变化报警阈值太灵敏会刷屏，太钝会漏切换，需影子运行校准
+
+## Code map
+
+- `src/monitor_agent/state/strength.py`
+- `tests/test_strength.py`
+- 状态：排名纯函数已实现，板块数据未建

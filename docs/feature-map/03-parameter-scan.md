@@ -25,3 +25,8 @@ MVP1，与 02 同阶段。vectorbt 做扫描器，只做敏感性、不做最优
 - vectorbt 默认同 bar 收盘成交，信号必须 shift 一期防前视
 - 社区版无现金存取模拟，定投口径自己处理；账本归 bt，它只当扫描器
 - vectorbt Apache2+Commons Clause：个人自用无影响，对外收费需换引擎或买授权
+
+## Code map
+
+- `src/monitor_agent/backtest/（空包）`
+- 状态：未建
